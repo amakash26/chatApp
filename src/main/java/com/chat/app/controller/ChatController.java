@@ -1,6 +1,6 @@
-package controller;
+package com.chat.app.controller;
 
-import model.ChatMessage;
+import com.chat.app.model.ChatMessage;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.stereotype.Controller;
@@ -11,12 +11,12 @@ public class ChatController {
 
     // /app/sendMessage
     @MessageMapping("/sendMessage")
-    @SendTo("/topics/messages")
+    @SendTo("/topic/messages")
     public  ChatMessage sendMessage (ChatMessage messgae){
         return messgae;
     }
 
-    @GetMapping
+    @GetMapping({"/", "/chat"})
     public String chat() {
         return "chat";
     }

@@ -1,4 +1,4 @@
-package config;
+package com.chat.app.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
@@ -11,10 +11,9 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void configureMessageBroker(MessageBrokerRegistry registry) {
-        //set  message broker to handel message (chatroom)
+        registry.setApplicationDestinationPrefixes("/app");
         registry.enableSimpleBroker("/topic");
-        //expect message from  /app/semdmessage
-        registry.setUserDestinationPrefix("/app");
+        registry.setUserDestinationPrefix("/user");
     }
 
     @Override
